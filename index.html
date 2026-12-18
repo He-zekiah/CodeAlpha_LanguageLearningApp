@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinguaPath – Learn Spanish, French and Yoruba</title>
+<meta name="claude:search" content="A Duolingo-style language learning app with a lesson path, hearts, XP, daily goal and streak. Learn Yoruba, Spanish or French through multiple-choice and listening exercises, flashcards with pronunciation, and Vocabulary, Phrases and Grammar units. Progress is saved in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#58cc02"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--bd:#e5e5e5;--tx:#4b4b4b;--mu:#8a8a8a;--g:#58cc02;--gd:#58a700;--b:#1cb0f6;--bdk:#1899d6;--r:#ff4b4b;--rd:#ea2b2b;--y:#ffc800;--yd:#e5a800;--p:#ce82ff;--pd:#a560e8;--sel:#ddf4ff;--ok:#d7ffb8;--no:#ffdfe0;--lock:#e5e5e5;--lockd:#cfcfcf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131f24;--card:#131f24;--bd:#37464f;--tx:#e5e5e5;--mu:#8fa0a8;--sel:#1b3a4b;--ok:#1c3a14;--no:#3d1a1c;--lock:#37464f;--lockd:#2b3940}}
+:root[data-theme="dark"]{--bg:#131f24;--card:#131f24;--bd:#37464f;--tx:#e5e5e5;--mu:#8fa0a8;--sel:#1b3a4b;--ok:#1c3a14;--no:#3d1a1c;--lock:#37464f;--lockd:#2b3940}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Nunito',system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+main{max-width:520px;margin:0 auto;padding:0 16px 110px}
+.top{position:sticky;top:0;background:var(--bg);z-index:5;display:flex;align-items:center;gap:6px;padding:12px 0;border-bottom:2px solid var(--bd)}
+.top .fl{display:flex;gap:6px;flex:1}
+.fl button{width:36px;height:34px;border-radius:10px;border:2px solid var(--bd);border-bottom-width:4px;background:var(--card);font-size:1.2rem;padding:0}
+.fl button[aria-pressed=true]{border-color:var(--b);background:var(--sel)}
+.wm{color:var(--g);font-size:1.1rem;font-weight:900;margin-right:4px}
+.pill{font-weight:900;font-size:1.05rem;padding:0 6px}
+.f{color:#ff9600}.x{color:var(--y)}
+.goal{margin:16px 0 4px;border:2px solid var(--bd);border-radius:16px;padding:12px 14px}
+.bar{height:16px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .4s}
+.bar.y i{background:var(--y)}
+.unit{margin:22px 0 10px;border-radius:16px;padding:14px 16px;color:#fff;background:var(--c);border-bottom:4px solid var(--cd)}
+.unit h2{margin:0;font-size:1.15rem;font-weight:900}.unit p{margin:2px 0 0;font-size:.9rem;opacity:.95}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 0}
+.node{position:relative;width:76px;height:70px;border-radius:50%;border:0;border-bottom:7px solid var(--cd);background:var(--c);color:#fff;font-size:1.7rem;font-weight:900}
+.node:active{transform:translateY(4px);border-bottom-width:3px}
+.node.done{background:var(--y);border-bottom-color:var(--yd)}
+.node.lock{background:var(--lock);border-bottom-color:var(--lockd);color:var(--mu)}
+.start{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--card);border:2px solid var(--bd);color:var(--c);border-radius:12px;padding:3px 12px;font-size:.85rem;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.btn{display:block;width:100%;border:0;border-bottom:4px solid var(--gd);background:var(--g);color:#fff;border-radius:16px;padding:14px;font-weight:900;font-size:1rem;letter-spacing:.07em;text-transform:uppercase}
+.btn:active{transform:translateY(3px);border-bottom-width:1px}
+.btn.o{background:var(--card);color:var(--b);border:2px solid var(--bd);border-bottom-width:4px}
+.btn.rd{background:var(--r);border-bottom-color:var(--rd)}
+.btn.bl{background:var(--b);border-bottom-color:var(--bdk)}
+.btn[disabled]{background:var(--lock);border-bottom-color:var(--lockd);color:var(--mu);cursor:default;transform:none}
+.row{display:flex;gap:10px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips button{flex:1 0 30%;border:2px solid var(--bd);border-bottom-width:4px;border-radius:14px;background:var(--card);padding:10px 4px;font-weight:800}
+.chips button[aria-pressed=true]{border-color:var(--b);background:var(--sel);color:var(--b)}
+.flash{width:100%;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border:2px solid var(--bd);border-bottom-width:6px;border-radius:22px;background:var(--card)}
+.flash.back{background:var(--b);border-color:var(--bdk);color:#fff}
+.big{font-size:2.3rem;font-weight:900;word-break:break-word}
+.mu{color:var(--mu)}.back .mu{color:#fff;opacity:.85}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.stats div{border:2px solid var(--bd);border-radius:16px;padding:12px}.stats b{font-size:1.5rem;display:block}
+.sess{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.sess>.in{flex:1;overflow:auto;max-width:520px;width:100%;margin:0 auto;padding:16px}
+.sh{display:flex;align-items:center;gap:12px}
+.sh .bar{flex:1;margin:0}
+.xb{border:0;background:none;font-size:1.5rem;color:var(--mu);padding:4px 8px}
+.q{font-size:1.45rem;font-weight:900;margin:24px 0 12px}
+.say{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.spk{width:56px;height:56px;border-radius:16px;border:0;border-bottom:4px solid var(--bdk);background:var(--b);color:#fff;font-size:1.4rem;flex:none}
+.opt{display:block;width:100%;margin-top:10px;text-align:left;border:2px solid var(--bd);border-bottom-width:4px;border-radius:16px;background:var(--card);padding:14px 16px;font-weight:800;font-size:1.05rem}
+.opt.s{border-color:var(--b);background:var(--sel);color:var(--b)}
+.foot{border-top:2px solid var(--bd);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.foot>div{max-width:520px;margin:0 auto}
+.foot.ok{background:var(--ok);border-color:transparent;color:var(--gd)}
+.foot.no{background:var(--no);border-color:transparent;color:var(--r)}
+.foot h3{margin:0 0 4px;font-size:1.25rem;font-weight:900}.foot p{margin:0 0 12px}
+.end{text-align:center;padding-top:60px}.end .big{margin:8px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--bd);z-index:6;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:flex;max-width:520px;margin:0 auto;padding:6px 8px;gap:6px}
+nav button{flex:1;border:2px solid transparent;background:none;border-radius:14px;padding:6px 2px;font-size:.8rem;font-weight:800;color:var(--mu)}
+nav button span{display:block;font-size:1.5rem}
+nav button[aria-current=page]{border-color:var(--b);background:var(--sel);color:var(--b)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:90%;display:none;z-index:30;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"><div id="nv"></div></nav>
+<div id="toast" role="status"></div>
+<script>
+const L={
+yo:{n:'Yoruba',v:'yo-NG',c:{
+Vocabulary:['omi|water|OH-mee','ilé|house|ee-LEH','ìwé|book|ee-WEH','ọ̀rẹ́|friend|aw-RAY','oúnjẹ|food|oh-OON-jeh','ẹ ṣé|thank you|eh SHAY'],
+Phrases:['Ẹ káàárọ̀|Good morning|eh KAH-ah-raw','Báwo ni?|How are you?|BAH-woh nee','Orúkọ mi ni…|My name is…|oh-ROO-kaw mee nee','Ẹ káàbọ̀|Welcome|eh KAH-ah-baw','Mo dúpẹ́|I am grateful|moh doo-PEH','Ó dàbọ̀|Goodbye|oh dah-BAW'],
+Grammar:['Mo fẹ́|I want|moh FEH','Mo ní|I have|moh NEE','Mo lọ|I go|moh LAW','Ó jẹun|He/She eats|oh jeh-OON','A lọ|We go|ah LAW','Ẹ wá|Come (polite/plural)|eh WAH']}},
+es:{n:'Spanish',v:'es-ES',c:{
+Vocabulary:['hola|hello|OH-lah','gracias|thank you|GRAH-see-ahs','agua|water|AH-gwah','casa|house|KAH-sah','libro|book|LEE-broh','amigo|friend|ah-MEE-goh'],
+Phrases:['¿Cómo estás?|How are you?|KOH-moh ehs-TAHS','Me llamo…|My name is…|meh YAH-moh','¿Cuánto cuesta?|How much is it?|KWAN-toh KWEHS-tah','No entiendo|I don’t understand|noh ehn-TYEN-doh','¿Dónde está el baño?|Where is the bathroom?|DOHN-deh ehs-TAH ehl BAH-nyoh','Buenos días|Good morning|BWEH-nohs DEE-ahs'],
+Grammar:['Yo soy|I am|yoh SOY','Tú eres|You are|too EH-rehs','Yo tengo|I have|yoh TEHN-goh','Yo quiero|I want|yoh KYEH-roh','Ella habla|She speaks|EH-yah AH-blah','Nosotros vamos|We go|noh-SOH-trohs BAH-mohs']}},
+fr:{n:'French',v:'fr-FR',c:{
+Vocabulary:['bonjour|hello|bohn-ZHOOR','merci|thank you|mehr-SEE','eau|water|oh','maison|house|meh-ZOHN','livre|book|LEEV-ruh','ami|friend|ah-MEE'],
+Phrases:['Comment ça va ?|How are you?|koh-mohn sah VAH','Je m’appelle…|My name is…|zhuh mah-PEL','Combien ça coûte ?|How much is it?|kohm-BYAN sah KOOT','Je ne comprends pas|I don’t understand|zhuh nuh kohm-PRAHN pah','Où sont les toilettes ?|Where are the toilets?|oo sohn lay twah-LET','Bonne nuit|Good night|bun NWEE'],
+Grammar:['Je suis|I am|zhuh SWEE','Tu es|You are|too EH','J’ai|I have|zhay','Je veux|I want|zhuh VUH','Elle parle|She speaks|el PARL','Nous allons|We go|noo zah-LOHN']}}};
+const CATS=['Vocabulary','Phrases','Grammar','Numbers','Food','Family'],FLAG={yo:'🇳🇬',es:'🇪🇸',fr:'🇫🇷'},UN={Vocabulary:['--c:var(--g);--cd:var(--gd)','Everyday words'],Phrases:['--c:var(--b);--cd:var(--bdk)','Useful things to say'],Grammar:['--c:var(--p);--cd:var(--pd)','Build simple sentences'],Numbers:['--c:#ff9600;--cd:#e58700','Count from one to ten'],Food:['--c:#ff4b4b;--cd:#ea2b2b','What you eat and drink'],Family:['--c:#00b8a5;--cd:#009688','People at home']};
+let S={lang:'es',done:{},known:{},xp:0,xpd:{},days:[]},V={tab:'learn',cat:'Vocabulary',i:0,flip:false,rs:0,ss:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem('ko2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ko2',JSON.stringify(S))}catch(e){}window.cloudSave&&cloudSave()};
+const $=s=>document.querySelector(s),sh=a=>[...a].sort(()=>Math.random()-.5),day=()=>new Date().toISOString().slice(0,10);
+const EX={yo:{Vocabulary:['ọ̀nà|road|aw-NAH','ọkọ̀|car|aw-KAW'],Phrases:['Ẹ ǹlẹ́ o|Hello (greeting)|eh n-LEH oh','Ẹ jọ̀ọ́|Please|eh JAW-aw'],Grammar:['Mo jẹ́|I am (a…)|moh JEH','Ó wà níbí|He/She is here|oh WAH nee-BEE']},es:{Vocabulary:['gato|cat|GAH-toh','comida|food|koh-MEE-dah'],Phrases:['Por favor|Please|pohr fah-BOHR','Mucho gusto|Nice to meet you|MOO-choh GOOS-toh'],Grammar:['Ellos comen|They eat|EH-yohs KOH-mehn','Yo voy|I go|yoh BOY']},fr:{Vocabulary:['chat|cat|shah','nourriture|food|noo-ree-TOOR'],Phrases:['S’il vous plaît|Please|seel voo PLAY','Enchanté|Nice to meet you|ahn-shahn-TAY'],Grammar:['Ils mangent|They eat|eel MAHNZH','Je vais|I go|zhuh VAY']}};
+const MORE={yo:{Vocabulary:['ọmọ|child|AW-maw','ọjà|market|aw-JAH','ọkùnrin|man|aw-KOON-reen','obìnrin|woman|oh-BEEN-reen'],Phrases:['Ẹ káàsán|Good afternoon|eh KAH-ah-sahn','Ẹ káalẹ́|Good evening|eh KAH-ah-leh','Ó dàárọ̀|Good night|oh dah-AH-raw','Kí lorúkọ rẹ?|What is your name?|kee loh-ROO-kaw reh'],Grammar:['Mo jẹun|I eat|moh jeh-OON','Mo mu omi|I drink water|moh moo OH-mee','Mo rí i|I see it|moh REE ee','Mo gbọ́|I hear|moh GBAW'],Numbers:['ọ̀kan|one|AW-kahn','èjì|two|eh-JEE','ẹ̀ta|three|EH-tah','ẹ̀rin|four|EH-reen','àrún|five|ah-ROON','ẹ̀fà|six|eh-FAH','èje|seven|eh-JEH','ẹ̀jọ|eight|eh-JAW','ẹ̀sán|nine|eh-SAHN','ẹ̀wá|ten|eh-WAH'],Food:['ìrẹsì|rice|ee-reh-SEE','ẹ̀wà|beans|eh-WAH','ẹran|meat|eh-RAHN','ẹja|fish|eh-JAH','ẹyin|egg|eh-YEEN','búrẹ́dì|bread|boo-REH-dee','iyọ̀|salt|ee-YAW','ọbẹ̀|soup/stew|aw-BEH'],Family:['ìyá|mother|ee-YAH','bàbá|father|BAH-bah','ẹ̀gbọ́n|older sibling|eh-GBAWN','àbúrò|younger sibling|ah-BOO-raw','ìyàwó|wife|ee-YAH-woh','ọkọ|husband|AW-kaw','ìyá àgbà|grandmother|ee-YAH ahg-BAH','bàbá àgbà|grandfather|BAH-bah ahg-BAH']},
+es:{Vocabulary:['perro|dog|PEH-rroh','ciudad|city|syoo-DAHD','escuela|school|ehs-KWEH-lah','trabajo|work|trah-BAH-hoh'],Phrases:['Buenas tardes|Good afternoon|BWEH-nahs TAR-dehs','Buenas noches|Good night|BWEH-nahs NOH-chehs','Lo siento|I’m sorry|loh SYEHN-toh','¿Hablas inglés?|Do you speak English?|AH-blahs een-GLEHS'],Grammar:['Yo como|I eat|yoh KOH-moh','Tú bebes|You drink|too BEH-behs','Él vive|He lives|ehl BEE-beh','Ellas son|They are|EH-yahs sohn'],Numbers:['uno|one|OO-noh','dos|two|dohs','tres|three|trehs','cuatro|four|KWAH-troh','cinco|five|SEEN-koh','seis|six|says','siete|seven|SYEH-teh','ocho|eight|OH-choh','nueve|nine|NWEH-beh','diez|ten|dyehs'],Food:['arroz|rice|ah-RROHS','pan|bread|pahn','pollo|chicken|POH-yoh','pescado|fish|pehs-KAH-doh','huevo|egg|WEH-boh','leche|milk|LEH-cheh','fruta|fruit|FROO-tah','sopa|soup|SOH-pah'],Family:['madre|mother|MAH-dreh','padre|father|PAH-dreh','hermano|brother|ehr-MAH-noh','hermana|sister|ehr-MAH-nah','abuela|grandmother|ah-BWEH-lah','abuelo|grandfather|ah-BWEH-loh','hijo|son|EE-hoh','hija|daughter|EE-hah']},
+fr:{Vocabulary:['chien|dog|shyan','ville|city|veel','école|school|ay-KOL','travail|work|trah-VYE'],Phrases:['Bon après-midi|Good afternoon|bohn ah-preh-mee-DEE','Bonsoir|Good evening|bohn-SWAHR','Excusez-moi|Excuse me|ex-kyoo-zay MWAH','Parlez-vous anglais ?|Do you speak English?|par-lay VOO ahn-GLAY'],Grammar:['Je mange|I eat|zhuh MAHNZH','Tu bois|You drink|too BWAH','Il habite|He lives|eel ah-BEET','Elles sont|They are|el SOHN'],Numbers:['un|one|uhn','deux|two|duh','trois|three|trwah','quatre|four|KAT-ruh','cinq|five|sank','six|six|sees','sept|seven|set','huit|eight|weet','neuf|nine|nuhf','dix|ten|dees'],Food:['riz|rice|ree','pain|bread|pan','poulet|chicken|poo-LAY','poisson|fish|pwah-SOHN','œuf|egg|uhf','lait|milk|lay','fruit|fruit|fwee','soupe|soup|soop'],Family:['mère|mother|mehr','père|father|pehr','frère|brother|frehr','sœur|sister|suhr','grand-mère|grandmother|grahn-MEHR','grand-père|grandfather|grahn-PEHR','fils|son|fees','fille|daughter|fee']}};
+const items=(l,c)=>(L[l].c[c]||[]).concat(EX[l][c]||[],MORE[l][c]||[]).map((r,i)=>{const[a,b,p]=r.split('|');return{a,b,p,k:l+':'+c+':'+i}});
+const pool=l=>CATS.flatMap(c=>items(l,c));
+const nodes=l=>CATS.flatMap(c=>Array.from({length:Math.floor(items(l,c).length/2)},(_,n)=>n).map(n=>({c,n,k:l+':'+c+':'+n,it:items(l,c).slice(n*2,n*2+2)})));
+function streak(){let n=0,d=new Date();while(S.days.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3500)}
+// Languages that have recorded MP3s in the audio/ folder, e.g. ['yo']. Others use text-to-speech.
+const RECORDED=[];
+function speak(t){
+  const it0=pool(S.lang).find(x=>x.a==t);
+  if(it0&&RECORDED.includes(S.lang)){let d=0;const f=()=>{if(!d){d=1;speakTTS(t)}};const au=new Audio('audio/'+it0.k.replace(/:/g,'_')+'.mp3');au.onerror=f;au.play().catch(f);return}
+  speakTTS(t)}
+function speakTTS(t){
+  if(!('speechSynthesis' in window))return toast('Speech is not supported here. Use the pronunciation guide.');
+  const c=L[S.lang].v,vs=speechSynthesis.getVoices(),nm=v=>v.lang.replace('_','-');let v=vs.find(x=>nm(x)==c)||vs.find(x=>nm(x).startsWith(c.slice(0,2))),txt=t.replace('…','');
+  if(!v&&vs.length){const it=pool(S.lang).find(x=>x.a==t);if(it)txt=it.p.replace(/-/g,' ');v=vs.find(x=>nm(x)=='en-NG')||vs.find(x=>nm(x).startsWith('en'));toast('No '+L[S.lang].n+' voice on this device, so this is an approximation. Follow the written guide.')}
+  const u=new SpeechSynthesisUtterance(txt);if(v){u.voice=v;u.lang=nm(v)}else u.lang=c;u.rate=.8;
+  speechSynthesis.cancel();speechSynthesis.speak(u)}
+const sp=t=>`<button class="spk" aria-label="Hear it" onclick="speak(this.dataset.t)" data-t="${t.replace(/"/g,'&quot;')}">🔊</button>`;
+let AC;function beep(t){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const q=t==2?[523,659,784,1047]:t?[660,880]:[220,165],n=AC.currentTime;q.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),a=n+i*.12;o.type=t?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.12,a);g.gain.exponentialRampToValueAtTime(.001,a+.2);o.connect(g);g.connect(AC.destination);o.start(a);o.stop(a+.22)})}catch(e){}}
+window.setLang=k=>{S.lang=k;V.i=0;V.flip=false;save();render()};
+window.go=t=>{V.tab=t;V.i=0;V.flip=false;V.rs=0;render()};
+
+/* ---------- Learn path ---------- */
+function learn(){
+  const ns=nodes(S.lang),cur=ns.findIndex(n=>!S.done[n.k]),g=S.xpd[day()]||0;
+  let h=`<div class="goal"><b>Daily goal</b> <span class="mu">${Math.min(g,30)} / 30 XP</span><div class="bar y"><i style="width:${Math.min(g/30,1)*100}%"></i></div></div>`,off=[0,38,60,38,0,-38,-60,-38];
+  CATS.forEach((c,ci)=>{
+    h+=`<div class="unit" style="${UN[c][0]}"><h2>Unit ${ci+1}: ${c}</h2><p>${UN[c][1]}</p></div><div class="path">`;
+    ns.filter(n=>n.c==c).forEach(n=>{
+      const idx=ns.indexOf(n),d=S.done[n.k],lk=cur!=-1&&idx>cur;
+      h+=`<button class="node ${d?'done':''} ${lk?'lock':''}" style="${UN[c][0]};transform:translateX(${off[(idx)%8]}px)" aria-label="${c} lesson ${n.n+1}${d?', completed':lk?', locked':''}" onclick="${lk?"toast('Finish the earlier lessons to unlock this one.')":`startL(${idx})`}">${lk?'🔒':d?'★':'▶'}${idx==cur?'<span class="start">START</span>':''}</button>`});
+    h+='</div>'});
+  return h}
+
+/* ---------- Lesson session ---------- */
+function mkQ(it,type){const w=sh(pool(S.lang).filter(p=>p.a!=it.a&&p.b!=it.b)).slice(0,3);return{it,type,o:sh([it,...w])}}
+window.startL=idx=>{
+  const n=nodes(S.lang)[idx],[a,b]=n.it,all=pool(S.lang);
+  V.ss={n,qs:[mkQ(a,'a2b'),mkQ(b,'a2b'),mkQ(a,'listen'),mkQ(b,'b2a'),mkQ(a,'b2a'),mkQ(b,'listen')],total:6,ok:0,hearts:5,sel:null,chk:null,first:0,mist:0,end:null};
+  render()};
+function sess(){
+  const s=V.ss;
+  if(s.end=='win')return `<div class="sess"><div class="in end"><div style="font-size:4rem">🎉</div><div class="big" style="color:var(--y)">Lesson complete!</div><div class="stats"><div><span class="mu">XP earned</span><b class="x">+${s.gain}</b></div><div><span class="mu">Accuracy</span><b>${Math.round(6/(6+s.mist)*100)}%</b></div></div></div><div class="foot"><div><button class="btn" onclick="V.ss=null;render()">Continue</button></div></div></div>`;
+  if(s.end=='lose')return `<div class="sess"><div class="in end"><div style="font-size:4rem">💔</div><div class="big">Out of hearts</div><p class="mu">Review the flashcards, then try the lesson again.</p></div><div class="foot"><div><button class="btn bl" onclick="V.ss=null;go('cards')">Practice flashcards</button><div class="row"><button class="btn o" onclick="V.ss=null;render()">Quit</button><button class="btn" onclick="startL(${nodes(S.lang).indexOf(s.n)})">Try again</button></div></div></div></div>`;
+  const q=s.qs[0],it=q.it;
+  const prompt=q.type=='a2b'?`<div class="q">What does this mean?</div><div class="say">${sp(it.a)}<div><div style="font-size:1.5rem;font-weight:900">${it.a}</div><div class="mu">${it.p}</div></div></div>`
+   :q.type=='b2a'?`<div class="q">How do you say “${it.b}” in ${L[S.lang].n}?</div>`
+   :`<div class="q">Tap what you hear</div><div class="say">${sp(it.a)}<div class="mu">Tap to listen again</div></div>`;
+  const key=q.type=='a2b'?'b':'a';
+  const opts=q.o.map((o,i)=>`<button class="opt ${s.sel==i?'s':''}" ${s.chk?'disabled':''} onclick="V.ss.sel=${i};render()">${o[key]}</button>`).join('');
+  const foot=s.chk?`<div class="foot ${s.chk}"><div><h3>${s.chk=='ok'?'Nicely done!':'Correct answer:'}</h3><p>${s.chk=='ok'?`${it.a} · ${it.b}`:`${it.a} · ${it.b} · ${it.p}`}</p><button class="btn ${s.chk=='ok'?'':'rd'}" onclick="nextQ()">Continue</button></div></div>`
+   :`<div class="foot"><div><button class="btn" ${s.sel==null?'disabled':''} onclick="checkQ()">Check</button></div></div>`;
+  return `<div class="sess"><div class="in"><div class="sh"><button class="xb" aria-label="Quit lesson" onclick="V.ss=null;render()">✕</button><div class="bar"><i style="width:${s.ok/s.total*100}%"></i></div><span class="pill" style="color:var(--r)">❤️ ${s.hearts}</span></div>${prompt}${opts}</div>${foot}</div>`}
+window.checkQ=()=>{const s=V.ss,q=s.qs[0];if(s.sel==null)return;const ok=q.o[s.sel].k==q.it.k;s.chk=ok?'ok':'no';beep(ok);
+  if(ok){s.ok++;S.known[q.it.k]=1}else{s.hearts--;s.mist++;if(!q.retry){s.qs.push({...q,retry:1,o:sh(q.o)})}}render()};
+window.nextQ=()=>{const s=V.ss;s.qs.shift();s.sel=null;
+  if(s.chk=='no'&&s.hearts<=0)s.end='lose';
+  else if(!s.qs.length){s.end='win';beep(2);s.gain=15;const t=day(),first=!S.done[s.n.k];S.done[s.n.k]=1;S.xp+=s.gain;S.xpd[t]=(S.xpd[t]||0)+s.gain;if(!S.days.includes(t))S.days.push(t);save()}
+  s.chk=null;render()};
+
+/* ---------- Flashcards ---------- */
+function cards(){
+  const d=items(S.lang,V.cat),x=d[V.i%d.length];
+  return `<div class="chips" role="group" aria-label="Category">${CATS.map(c=>`<button aria-pressed="${c==V.cat}" onclick="V.cat='${c}';V.i=0;V.flip=false;render()">${c}</button>`).join('')}</div>
+  <p class="mu" style="margin:0 0 8px">Card ${V.i%d.length+1} of ${d.length} · tap to flip</p>
+  <button class="flash ${V.flip?'back':''}" onclick="V.flip=!V.flip;render()" aria-label="Flashcard, tap to flip">${V.flip?`<div class="big">${x.b}</div><div class="mu">${x.a}</div>`:`<div class="big">${x.a}</div><div class="mu" style="margin-top:6px">${x.p}</div>`}</button>
+  <div class="row"><button class="btn bl" onclick="speak('${x.a.replace(/'/g,"\\'")}')">🔊 Listen</button><button class="btn o" onclick="V.i=(V.i+d.length-1)%d.length;V.flip=false;render()">Back</button></div>
+  <div class="row"><button class="btn rd" onclick="S.known['${x.k}']=0;save();V.i++;V.flip=false;render()">Again</button><button class="btn" onclick="S.known['${x.k}']=1;save();V.i++;V.flip=false;render()">Got it${S.known[x.k]?' ✓':''}</button></div>`}
+
+/* ---------- Profile ---------- */
+function prof(){
+  const ns=nodes(S.lang);
+  return `<div class="stats"><div><span class="mu">Day streak</span><b class="f">🔥 ${streak()}</b></div><div><span class="mu">Total XP</span><b class="x">⭐ ${S.xp}</b></div></div>
+  ${CATS.map(c=>{const d=items(S.lang,c),k=d.filter(x=>S.known[x.k]).length,l=ns.filter(n=>n.c==c&&S.done[n.k]).length;return `<p style="margin:16px 0 0"><b>${c}</b> <span class="mu">· ${l} of ${ns.filter(n=>n.c==c).length} lessons · ${k} of ${d.length} words known</span></p><div class="bar"><i style="width:${k/d.length*100}%;background:${UN[c][0].split(';')[0].slice(4)}"></i></div>`}).join('')}
+  <div style="margin-top:28px">${window.cloudLogin?`<button class="btn bl" style="margin-bottom:12px" onclick="cloudLogin()">${window.cloudUser?'Synced ✓ (tap to switch account)':'Sync progress with Google'}</button>`:''}<button class="btn o" style="margin-bottom:12px" onclick="S.mute=!S.mute;save();render()">${S.mute?'🔇 Sound effects: off':'🔊 Sound effects: on'}</button><button class="btn rd" onclick="if(V.rs){S.done={};S.known={};S.xp=0;S.xpd={};S.days=[];V.rs=0;save()}else{V.rs=1}render()">${V.rs?'Tap again to erase progress':'Reset progress'}</button></div>`}
+
+function render(){
+  if(V.ss){$('#app').innerHTML=sess();$('#nav').style.display='none';return}
+  $('#nav').style.display='';
+  const v={learn,cards,prof}[V.tab]();
+  $('#app').innerHTML=`<div class="top"><b class="wm">LinguaPath</b><div class="fl" role="group" aria-label="Language">${['es','fr','yo'].map(k=>`<button aria-pressed="${k==S.lang}" aria-label="${L[k].n}" onclick="setLang('${k}')">${FLAG[k]}</button>`).join('')}</div><span class="pill f">🔥 ${streak()}</span><span class="pill x">⭐ ${S.xp}</span></div>${v}`;
+  $('#nv').innerHTML=[['learn','🏠','Learn'],['cards','🃏','Flashcards'],['prof','👤','Profile']].map(([k,i,t])=>`<button ${V.tab==k?'aria-current="page"':''} onclick="go('${k}')"><span>${i}</span>${t}</button>`).join('');}
+render();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="firebase-sync.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
